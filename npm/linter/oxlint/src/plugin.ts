@@ -232,6 +232,23 @@ function ruleOptionsSchema(ruleName: string): unknown[] | Record<string, unknown
       return [designTokensSchema()];
     case "ecosystem/tailwind-no-unknown-classes":
       return [objectSchema({ ignore: stringArraySchema() })];
+    case "ecosystem/tailwind-no-restricted-classes":
+      return [
+        objectSchema({
+          restrict: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                pattern: { type: "string" },
+                message: { type: "string" },
+              },
+              required: ["pattern"],
+              additionalProperties: false,
+            },
+          },
+        }),
+      ];
     case "ecosystem/tailwind-enforce-consistent-line-wrapping":
       return [
         objectSchema({
