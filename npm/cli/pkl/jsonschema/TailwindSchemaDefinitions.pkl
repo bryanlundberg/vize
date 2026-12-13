@@ -41,6 +41,31 @@ ruleOptionProperties: Mapping<String, JsonSchema> = new {
     }
     additionalProperties = false
   }
+  ["ecosystem/tailwind-no-restricted-classes"] = new JsonSchema {
+    type = "object"
+    properties {
+      ["restrict"] = new JsonSchema {
+        description = "Restricted class patterns in authored order; the first match reports"
+        type = "array"
+        items = new JsonSchema {
+          type = "object"
+          properties {
+            ["pattern"] = new JsonSchema {
+              description = "Regular expression matched against the whole class, variants included"
+              type = "string"
+            }
+            ["message"] = new JsonSchema {
+              description = "Message reported for a matching class"
+              type = "string"
+            }
+          }
+          required = new Listing { "pattern" }
+          additionalProperties = false
+        }
+      }
+    }
+    additionalProperties = false
+  }
   ["ecosystem/tailwind-enforce-consistent-line-wrapping"] = new JsonSchema {
     type = "object"
     properties {
