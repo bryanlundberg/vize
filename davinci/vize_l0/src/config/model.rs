@@ -91,7 +91,8 @@ pub use linter_rule_options::{
     NoStaticInlineStylesOptions, NoUnusedComponentsOptions, NoVHtmlOptions, TemplateRuleOptions,
 };
 pub use linter_rule_options::{
-    TailwindEntry, TailwindLineWrappingOptions, TailwindRuleOptions, TailwindSettings,
+    TailwindEntry, TailwindLineWrappingOptions, TailwindRestrictedClass,
+    TailwindRestrictedClassesOptions, TailwindRuleOptions, TailwindSettings,
     TailwindUnknownClassesOptions,
 };
 pub use type_checker::TypeCheckerConfig;
