@@ -21,7 +21,11 @@ fn reported<'s>(source: &'s str, restricted: &[TailwindRestrictedClass]) -> Vec<
     lint(source, restricted)
         .diagnostics
         .iter()
-        .map(|diagnostic| &source[diagnostic.start as usize..diagnostic.end as usize])
+        .map(|diagnostic| {
+            source
+                .get(diagnostic.start as usize..diagnostic.end as usize)
+                .unwrap_or_default()
+        })
         .collect()
 }
 
