@@ -65,6 +65,13 @@ export const ecosystemMuseaVaporExplanations: readonly ExplanationRecord[] = [
     "リストの各クラスを 1 回だけ書きます。",
   ],
   [
+    "ecosystem/tailwind-no-restricted-classes",
+    "text-red-500 matches a pattern the project restricts in favor of a semantic color.",
+    "text-danger is the semantic color class the design system provides.",
+    "text-red-500 はプロジェクトがセマンティックカラーを優先して制限したパターンに一致します。",
+    "text-danger はデザインシステムが提供するセマンティックカラーのクラスです。",
+  ],
+  [
     "ecosystem/tailwind-no-unknown-classes",
     "rounded-wer is a typo that Tailwind generates no CSS for.",
     "rounded-lg is a class the Tailwind design system generates.",
