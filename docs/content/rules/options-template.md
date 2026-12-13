@@ -259,6 +259,20 @@ suits projects whose formatter leaves class values alone.
 classes that other CSS defines. Classes the component's own `<style>` blocks select, and the
 `group` and `peer` markers, are never reported.
 
+`ecosystem/tailwind-no-restricted-classes` takes `{ restrict: { pattern: string; message?: string
+}[] }` and checks nothing until a pattern is listed. Each `pattern` is a regular expression matched
+against the whole class as written, variants included: `^text-red-500$` leaves
+`hover:text-red-500` alone, while `(^|:)text-red-500$` reports both. The first matching entry
+reports, with its `message`. It needs no Tailwind install and offers no automatic fix.
+
+```ts
+ruleOptions: {
+  "ecosystem/tailwind-no-restricted-classes": {
+    restrict: [{ pattern: "^text-red-500$", message: "Use a semantic color." }],
+  },
+},
+```
+
 ```ts
 import { defineConfig } from "@vizejs/vite-plugin/vite-plus";
 
