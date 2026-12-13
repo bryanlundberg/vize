@@ -1,5 +1,8 @@
 use super::super::ConfigLintRuleOptions;
-use super::{TailwindEntry, TailwindSettings, TailwindUnknownClassesOptions};
+use super::{
+    TailwindEntry, TailwindRestrictedClass, TailwindRestrictedClassesOptions, TailwindSettings,
+    TailwindUnknownClassesOptions,
+};
 
 #[test]
 fn entry_accepts_one_path_or_ordered_globs() {
@@ -76,6 +79,9 @@ fn rejects_unknown_fields_and_wrong_types() {
         r#"{ "tailwind": { "entry": 1 } }"#,
         r#"{ "tailwind": { "callees": "cn" } }"#,
         r#"{ "ecosystem/tailwind-no-unknown-classes": { "ignore": "x" } }"#,
+        r#"{ "ecosystem/tailwind-no-restricted-classes": { "restrict": "x" } }"#,
+        r#"{ "ecosystem/tailwind-no-restricted-classes": { "restrict": [{ "regex": "x" }] } }"#,
+        r#"{ "ecosystem/tailwind-no-restricted-classes": { "restrict": [{ "pattern": 1 }] } }"#,
     ] {
         assert!(
             serde_json::from_str::<ConfigLintRuleOptions>(invalid).is_err(),
@@ -103,4 +109,59 @@ fn the_formatter_width_reaches_entry_scoped_tailwind_options() {
         serde_json::to_value(&resolved.rule_options).unwrap()["tailwind"],
         serde_json::json!({ "entry": "apps/web/src/app.css" })
     );
+}
+
+#[test]
+fn restricted_classes_keep_their_order_and_messages() {
+    let options: ConfigLintRuleOptions = serde_json::from_str(
+        r#"{ "ecosystem/tailwind-no-restricted-classes": { "restrict": [
+               { "pattern": "^text-red-500$", "message": "Use a semantic color." },
+               { "pattern": "^bg-black$" } ] } }"#,
+    )
+    .unwrap();
+    assert!(!options.is_empty());
+    assert_eq!(
+        options.tailwind().no_restricted_classes,
+        Some(TailwindRestrictedClassesOptions {
+            restrict: vec![
+                TailwindRestrictedClass {
+                    pattern: "^text-red-500$".into(),
+                    message: Some("Use a semantic color.".into()),
+                },
+                TailwindRestrictedClass {
+                    pattern: "^bg-black$".into(),
+                    message: None,
+                },
+            ],
+        })
+    );
+    let json = serde_json::to_value(&options).unwrap();
+    assert_eq!(
+        json["ecosystem/tailwind-no-restricted-classes"],
+        serde_json::json!({ "restrict": [
+            { "pattern": "^text-red-500$", "message": "Use a semantic color." },
+            { "pattern": "^bg-black$" },
+        ] })
+    );
+}
+
+#[test]
+fn a_later_layer_replaces_the_restricted_classes() {
+    let mut options: ConfigLintRuleOptions = serde_json::from_str(
+        r#"{ "ecosystem/tailwind-no-restricted-classes": { "restrict": [{ "pattern": "a" }] } }"#,
+    )
+    .unwrap();
+    let overlay: ConfigLintRuleOptions = serde_json::from_str(
+        r#"{ "ecosystem/tailwind-no-restricted-classes": { "restrict": [{ "pattern": "b" }] } }"#,
+    )
+    .unwrap();
+    options.merge_from(&overlay);
+    let restrict = &options
+        .tailwind()
+        .no_restricted_classes
+        .as_ref()
+        .unwrap()
+        .restrict;
+    assert_eq!(restrict.len(), 1);
+    assert_eq!(restrict[0].pattern, "b");
 }
