@@ -41,6 +41,10 @@ pub(crate) static ENTRIES: &[(&str, &str)] = &[
         "Disallow duplicate classes in Tailwind CSS class lists",
     ),
     (
+        "ecosystem/tailwind-no-restricted-classes.description",
+        "Disallow classes that match restricted patterns in Tailwind CSS class lists",
+    ),
+    (
         "ecosystem/tailwind-no-unnecessary-whitespace.description",
         "Disallow unnecessary whitespace in Tailwind CSS class lists",
     ),
