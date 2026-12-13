@@ -339,6 +339,15 @@ class TailwindUnknownClassesOptions {
   ignore: Listing<String>? = null
 }
 
+class TailwindRestrictedClass {
+  pattern: String
+  message: String? = null
+}
+
+class TailwindRestrictedClassesOptions {
+  restrict: Listing<TailwindRestrictedClass>? = null
+}
+
 class TailwindLineWrappingOptions {
   printWidth: Int(isPositive)? = null
   classesPerLine: Int(isBetween(0, 9007199254740991))? = null
