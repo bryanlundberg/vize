@@ -990,6 +990,21 @@ export interface LintRuleOptions {
      */
     ignore?: string[];
   };
+  "ecosystem/tailwind-no-restricted-classes"?: {
+    /**
+     * Restricted class patterns in authored order; the first match reports
+     */
+    restrict?: {
+      /**
+       * Regular expression matched against the whole class, variants included
+       */
+      pattern: string;
+      /**
+       * Message reported for a matching class
+       */
+      message?: string;
+    }[];
+  };
   "ecosystem/tailwind-enforce-consistent-line-wrapping"?: {
     /**
      * The longest line a class list may make; defaults to the formatter printWidth
