@@ -69,6 +69,11 @@ export const frenchRules1 = {
     "La liste passée à cn() répète la classe flex.",
     "Chaque classe n’apparaît qu’une fois dans la liste.",
   ],
+  "ecosystem/tailwind-no-restricted-classes": [
+    "Interdire les classes correspondant à des motifs restreints dans les listes de classes Tailwind CSS",
+    "text-red-500 correspond à un motif que le projet restreint au profit d’une couleur sémantique.",
+    "text-danger est la classe de couleur sémantique fournie par le système de design.",
+  ],
   "ecosystem/tailwind-no-unknown-classes": [
     "Interdire les classes que Tailwind CSS ne génère pas",
     "rounded-wer est une faute de frappe pour laquelle Tailwind ne génère aucun CSS.",
