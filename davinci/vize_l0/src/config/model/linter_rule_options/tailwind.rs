@@ -87,6 +87,25 @@ pub struct TailwindUnknownClassesOptions {
     pub ignore: Vec<String>,
 }
 
+/// One restricted class pattern of `ecosystem/tailwind-no-restricted-classes`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields, rename_all = "camelCase")]
+pub struct TailwindRestrictedClass {
+    /// Regular expression matched against the whole class, variants included.
+    pub pattern: String,
+    /// The message reported instead of the default one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+/// `ecosystem/tailwind-no-restricted-classes`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields, rename_all = "camelCase")]
+pub struct TailwindRestrictedClassesOptions {
+    /// The restricted class patterns, in authored order; the first match wins.
+    pub restrict: Vec<TailwindRestrictedClass>,
+}
+
 /// `ecosystem/tailwind-enforce-consistent-line-wrapping`.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields, rename_all = "camelCase")]
@@ -114,6 +133,12 @@ pub struct TailwindRuleOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub no_unknown_classes: Option<TailwindUnknownClassesOptions>,
+    /// `ecosystem/tailwind-no-restricted-classes`.
+    #[serde(
+        rename = "ecosystem/tailwind-no-restricted-classes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub no_restricted_classes: Option<TailwindRestrictedClassesOptions>,
     /// `ecosystem/tailwind-enforce-consistent-line-wrapping`.
     #[serde(
         rename = "ecosystem/tailwind-enforce-consistent-line-wrapping",
@@ -130,7 +155,10 @@ impl TailwindRuleOptions {
     /// Whether nothing Tailwind-related is configured. The formatter's width
     /// alone configures nothing.
     pub fn is_empty(&self) -> bool {
-        self.settings.is_none() && self.no_unknown_classes.is_none() && self.line_wrapping.is_none()
+        self.settings.is_none()
+            && self.no_unknown_classes.is_none()
+            && self.no_restricted_classes.is_none()
+            && self.line_wrapping.is_none()
     }
 
     /// Apply a later config layer. Each authored object replaces the earlier one.
@@ -140,6 +168,9 @@ impl TailwindRuleOptions {
         }
         if overlay.no_unknown_classes.is_some() {
             self.no_unknown_classes = overlay.no_unknown_classes.clone();
+        }
+        if overlay.no_restricted_classes.is_some() {
+            self.no_restricted_classes = overlay.no_restricted_classes.clone();
         }
         if overlay.line_wrapping.is_some() {
             self.line_wrapping = overlay.line_wrapping;
