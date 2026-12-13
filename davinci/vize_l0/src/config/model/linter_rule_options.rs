@@ -101,7 +101,8 @@ pub use sfc_element_order::{SfcElementOrderGroup, SfcElementOrderOptions};
 pub use slot_name_casing::SlotNameCasingStyle;
 pub use strict_boolean::StrictBooleanExpressionsOptions;
 pub use tailwind::{
-    TailwindEntry, TailwindLineWrappingOptions, TailwindRuleOptions, TailwindSettings,
+    TailwindEntry, TailwindLineWrappingOptions, TailwindRestrictedClass,
+    TailwindRestrictedClassesOptions, TailwindRuleOptions, TailwindSettings,
     TailwindUnknownClassesOptions,
 };
 pub use template_rules::{
