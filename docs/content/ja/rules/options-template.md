@@ -245,6 +245,16 @@ export default defineConfig({}).withVue({
 
 `ecosystem/tailwind-no-unknown-classes` は `{ ignore: string[] }` も受け付けます。ほかの CSS が定義するクラスを正規表現で指定します。コンポーネント自身の `<style>` が選択しているクラスと、`group`・`peer` のマーカーは報告しません。
 
+`ecosystem/tailwind-no-restricted-classes` は `{ restrict: { pattern: string; message?: string }[] }` を受け付け、パターンを指定するまで何も検査しません。各 `pattern` は書かれたクラス全体（バリアントを含む）に照合する正規表現です。`^text-red-500$` は `hover:text-red-500` を報告せず、`(^|:)text-red-500$` は両方を報告します。最初に一致した項目が、その `message` とともに報告します。Tailwind のインストールは不要で、自動修正はありません。
+
+```ts
+ruleOptions: {
+  "ecosystem/tailwind-no-restricted-classes": {
+    restrict: [{ pattern: "^text-red-500$", message: "セマンティックカラーを使ってください。" }],
+  },
+},
+```
+
 ```ts
 import { defineConfig } from "@vizejs/vite-plugin/vite-plus";
 
